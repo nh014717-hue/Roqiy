@@ -60,17 +60,17 @@ function quick(){var q=J(QK,null);if(!q){q=[{icon:'📞',title:'صلة رحم',c
 
 /* ---------- نوافذ صغيرة ---------- */
 function over(id,html){var o=document.createElement('div');o.className='tls-over';o.id=id;o.hidden=true;o.innerHTML='<div class="tls-box" dir="rtl">'+html+'</div>';document.body.appendChild(o);o.addEventListener('click',function(e){if(e.target===o)o.hidden=true});return o}
-var sheet=over('tlSheet','<h3 id="tlsHead">مهمة جديدة</h3><input id="tlsTitle" maxlength="60" placeholder="اسم المهمة..." autocomplete="off"><div class="tls-lbl">التصنيف (اختياري)</div><input id="tlsCat" maxlength="20" placeholder="مثال: عمل، صحة..." autocomplete="off"><div class="tls-chips" id="tlsCats"></div><div class="tls-lbl">الأيقونة</div><div class="tls-row"><button type="button" class="tls-ic" id="tlsIc">⭐</button><input id="tlsIcIn" maxlength="4" class="tls-icin" placeholder="اكتب إيموجي"></div><div class="tls-etabs" id="tlsTabs"></div><div class="tls-grid" id="tlsGrid"></div><div class="tls-lbl">اللون</div><div class="tls-colors" id="tlsColors"></div><div id="tlsTimeBox"><div class="tls-lbl">الوقت</div><div class="tls-times"><label>من<input type="time" id="tlsS"></label><label>إلى<input type="time" id="tlsE"></label></div><div class="tls-chips" id="tlsDur"></div></div><div id="tlsNoteBox"><div class="tls-lbl">ملاحظة</div><textarea id="tlsNote" rows="2" maxlength="500" placeholder="تفاصيل أو ملاحظة على المهمة..."></textarea></div><label class="tls-chk" id="tlsRepWrap"><input type="checkbox" id="tlsRep"> تتكرر كل يوم</label><div class="tls-act"><button type="button" class="tls-save" id="tlsSave">حفظ</button><button type="button" class="tls-cancel" id="tlsCancel">إلغاء</button><button type="button" class="tls-del" id="tlsDel">🗑️ حذف</button></div>');
+var sheet=over('tlSheet','<h3 id="tlsHead">مهمة جديدة</h3><input id="tlsTitle" maxlength="60" placeholder="اسم المهمة..." autocomplete="off"><div class="tls-lbl">التصنيف (اختياري)</div><input id="tlsCat" maxlength="20" placeholder="مثال: عمل، صحة..." autocomplete="off"><div class="tls-chips" id="tlsCats"></div><div class="tls-lbl">الأيقونة</div><div class="tls-row"><button type="button" class="tls-ic" id="tlsIc" aria-label="اختيار الأيقونة">⭐</button><span class="tls-hint">اضغط على الأيقونة لتغييرها</span></div><div class="tls-pick" id="tlsPick" hidden><input id="tlsIcIn" maxlength="4" class="tls-icin" placeholder="اكتب إيموجي"><div class="tls-etabs" id="tlsTabs"></div><div class="tls-grid" id="tlsGrid"></div></div><div class="tls-lbl">اللون</div><div class="tls-colors" id="tlsColors"></div><div id="tlsTimeBox"><div class="tls-lbl">الوقت</div><div class="tls-times"><label>من<input type="time" id="tlsS"></label><label>إلى<input type="time" id="tlsE"></label></div><div class="tls-chips" id="tlsDur"></div></div><div id="tlsNoteBox"><div class="tls-lbl">ملاحظة</div><textarea id="tlsNote" rows="2" maxlength="500" placeholder="تفاصيل أو ملاحظة على المهمة..."></textarea></div><label class="tls-chk" id="tlsRepWrap"><input type="checkbox" id="tlsRep"> تتكرر كل يوم</label><div class="tls-act"><button type="button" class="tls-save" id="tlsSave">حفظ</button><button type="button" class="tls-cancel" id="tlsCancel">إلغاء</button><button type="button" class="tls-del" id="tlsDel">🗑️ حذف</button></div>');
 var SH={old:null,date:null,mode:'task',icon:'⭐',color:COLORS[0],tab:'😀'};
-function setIcon(e){SH.icon=e;$('tlsIc').textContent=e;$('tlsIcIn').value=''}
+function setIcon(e){var pk=$('tlsPick');if(pk&&!pk.hidden&&e&&!$('tlsIcIn').matches(':focus'))pk.hidden=true;SH.icon=e;$('tlsIc').textContent=e;$('tlsIcIn').value=''}
 function setColor(c){SH.color=c;[].forEach.call($('tlsColors').children,function(b){b.classList.toggle('on',b.dataset.c===c)})}
 function grid(){var g=$('tlsGrid');g.innerHTML=EMO[SH.tab].map(function(e){return '<button type="button">'+e+'</button>'}).join('');[].forEach.call($('tlsTabs').children,function(b){b.classList.toggle('on',b.dataset.t===SH.tab)})}
-(function(){$('tlsTabs').innerHTML=Object.keys(EMO).map(function(k){return '<button type="button" data-t="'+k+'">'+k+'</button>'}).join('');$('tlsTabs').addEventListener('click',function(e){var b=e.target.closest('button');if(b){SH.tab=b.dataset.t;grid()}});$('tlsGrid').addEventListener('click',function(e){var b=e.target.closest('button');if(b)setIcon(b.textContent)});
+(function(){$('tlsTabs').innerHTML=Object.keys(EMO).map(function(k){return '<button type="button" data-t="'+k+'">'+k+'</button>'}).join('');$('tlsTabs').addEventListener('click',function(e){var b=e.target.closest('button');if(b){SH.tab=b.dataset.t;grid()}});$('tlsGrid').addEventListener('click',function(e){var b=e.target.closest('button');if(b){setIcon(b.textContent);$('tlsPick').hidden=true}});$('tlsIc').addEventListener('click',function(){$('tlsPick').hidden=!$('tlsPick').hidden});
   $('tlsColors').innerHTML=COLORS.map(function(c){return '<button type="button" data-c="'+c+'" style="background:'+c+'"></button>'}).join('');$('tlsColors').addEventListener('click',function(e){var b=e.target.closest('button');if(b)setColor(b.dataset.c)});
   $('tlsCats').innerHTML=CATS.map(function(c){return '<button type="button">'+c+'</button>'}).join('');$('tlsCats').addEventListener('click',function(e){var b=e.target.closest('button');if(b)$('tlsCat').value=b.textContent});
   $('tlsDur').innerHTML=[['١٥ د',15],['٣٠ د',30],['ساعة',60],['ساعتين',120]].map(function(d){return '<button type="button" data-m="'+d[1]+'">'+d[0]+'</button>'}).join('');$('tlsDur').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var s=mins($('tlsS').value);if(s==null){var n=new Date();s=Math.ceil((n.getHours()*60+n.getMinutes())/5)*5;$('tlsS').value=hm(s)}$('tlsE').value=hm(s+(+b.dataset.m))});
   $('tlsIcIn').addEventListener('input',function(){var m=this.value.match(/\p{Extended_Pictographic}(?:️|‍\p{Extended_Pictographic})*/u);if(m){SH.icon=m[0];$('tlsIc').textContent=m[0]}})})();
-function openSheet(o){o=o||{};SH.old=o.item||null;SH.date=o.date||dk(tlDate);SH.mode=o.mode||'task';var it=o.item||{},q=SH.mode==='quick';
+function openSheet(o){var pk=$('tlsPick');if(pk)pk.hidden=true;o=o||{};SH.old=o.item||null;SH.date=o.date||dk(tlDate);SH.mode=o.mode||'task';var it=o.item||{},q=SH.mode==='quick';
   var d=pd(SH.date);$('tlsHead').textContent=q?'اختصار سريع جديد':(it.id?'تعديل المهمة':'مهمة جديدة')+' — '+nz(d.getDate())+' '+MON[d.getMonth()];
   $('tlsTitle').value=it.title||o.title||'';$('tlsCat').value=it.cat||'';setIcon(it.icon||o.icon||'⭐');setColor(it.color||o.color||COLORS[Math.floor(Math.random()*COLORS.length)]);SH.tab='😀';grid();
   $('tlsS').value=it.s||o.s||'';$('tlsE').value=it.e||o.e||'';$('tlsNote').value=it.note||'';$('tlsRep').checked=!!it.rep;
@@ -227,7 +227,58 @@ function renderHol(){var box=$('cpHol');if(!box)return;$('cpYear').textContent=n
   cal.querySelector('[data-back]').addEventListener('click',function(){if(typeof showPage==='function'){showPage('home');document.querySelectorAll('.nav button').forEach(function(x){x.classList.toggle('active',x.dataset.page==='home')})}})})();
 
 /* ---------- تحديث الكل + العنوان ---------- */
-function refresh(){try{renderWeek();renderList()}catch(e){window.__jsErr&&window.__jsErr('tl',e)}try{if(cal.classList.contains('active'))renderCal()}catch(e){window.__jsErr&&window.__jsErr('cal',e)}}
+
+/* ---------- ورد الحفظ اليوم + إشعار ---------- */
+var wirdEl=document.createElement('section');wirdEl.className='th-wird';wirdEl.hidden=true;
+(function(){var home=$('homePage');var v=home&&home.querySelector('.th-verse');if(home){if(v&&v.nextSibling)home.insertBefore(wirdEl,v.nextSibling);else home.insertBefore(wirdEl,home.firstChild)}})();
+function qState(){try{return JSON.parse(localStorage.getItem('quran_full_v2')||'null')}catch(e){return null}}
+function wirdToday(){var st=qState();if(!st||!st.plans||!st.plans.length)return null;var td=dk(today()),items=[],late=0;
+  st.plans.forEach(function(p){(p.schedule||[]).forEach(function(x,i){if(x.isoDate===td)items.push({pid:p.id,i:i,item:x.item,done:!!x.done});else if(x.isoDate&&x.isoDate<td&&!x.done)late++})});
+  return {items:items,late:late}}
+function renderWird(){var w=wirdToday();if(!w){wirdEl.hidden=true;return}wirdEl.hidden=false;
+  var h='<button type="button" class="tw-open" title="فتح خطة الحفظ">📖</button><span class="tw-lb">ورد اليوم</span>';
+  if(!w.items.length)h+='<span class="tw-none">مفيش ورد 🌿</span>';
+  else h+=w.items.map(function(o){return '<button type="button" class="tw-it'+(o.done?' done':'')+'" data-p="'+o.pid+'" data-i="'+o.i+'" title="'+(o.done?'تم':'لم يتم')+'"><span class="tw-ck">'+(o.done?'✓':'')+'</span><span class="tw-nm">'+esc(o.item)+'</span></button>'}).join('');
+  if(w.late)h+='<span class="tw-late" title="ورد متأخر">⚠ '+nz(w.late)+'</span>';
+  if(('Notification' in window)&&Notification.permission==='default')h+='<button type="button" class="tw-bell" title="فعّل التنبيه">🔔</button>';
+  wirdEl.innerHTML=h}
+wirdEl.addEventListener('click',function(e){var it=e.target.closest('.tw-it');
+  if(it){var st=qState();if(!st)return;var p=st.plans.filter(function(x){return String(x.id)===it.dataset.p})[0];if(p&&p.schedule[+it.dataset.i]){p.schedule[+it.dataset.i].done=!p.schedule[+it.dataset.i].done;try{localStorage.setItem('quran_full_v2',JSON.stringify(st))}catch(x){}renderWird()}return}
+  if(e.target.closest('.tw-open')){if(window.openIntegratedQuran)window.openIntegratedQuran();setTimeout(function(){try{$('quranEmbeddedFrame').contentWindow.postMessage({type:'quran-open-tab',tab:'plans'},'*')}catch(x){}},700);return}
+  if(e.target.closest('.tw-bell')){Notification.requestPermission().then(function(){renderWird();notifyWird()})}});
+function notifyWird(){try{if(!('Notification' in window)||Notification.permission!=='granted')return;var w=wirdToday();if(!w||!w.items.length)return;var k='wird_notified_'+dk(today());if(sessionStorage.getItem(k))return;
+  var pend=w.items.filter(function(o){return !o.done});if(!pend.length)return;sessionStorage.setItem(k,'1');
+  var body=pend.map(function(o){return o.item}).join('، ');var opt={body:'ورد الحفظ اليوم: '+body,icon:'icons/icon-192.png',tag:'wird-'+dk(today()),dir:'rtl',lang:'ar'};
+  if(navigator.serviceWorker&&navigator.serviceWorker.ready)navigator.serviceWorker.ready.then(function(r){r.showNotification('📖 ورد الحفظ اليوم',opt)}).catch(function(){new Notification('📖 ورد الحفظ اليوم',opt)});else new Notification('📖 ورد الحفظ اليوم',opt)}catch(e){}}
+
+/* ---------- سجل ورقي للأهداف الشهرية والصلوات ---------- */
+var pEl=document.createElement('div');pEl.className='lg-over';pEl.hidden=true;
+pEl.innerHTML='<div class="lg-paper" dir="rtl"><button type="button" class="lg-x" id="plgClose" aria-label="إغلاق">✕</button><div class="lg-title" id="plgTitle"></div><div class="lg-tools"><label><input type="checkbox" id="plgAll"> <span id="plgAllT"></span></label></div><div class="lg-months" id="plgMonths"></div><div class="lg-sheet" id="plgList"></div><div class="lg-foot" id="plgSum"></div></div>';
+document.body.appendChild(pEl);
+var pKind='goals',pMonth='all',pOpen={};
+var PRN=['الفجر','الظهر','العصر','المغرب','العشاء'];
+function pData(){var months={};
+  if(pKind==='goals'){var g;try{g=JSON.parse(localStorage.getItem('myGoals_v3')||'{}')}catch(e){g={}}(g.monthly||[]).forEach(function(x){if(!x.month)return;(months[x.month]=months[x.month]||{key:x.month,goals:[]}).goals.push(x)})}
+  else{var r;try{r=JSON.parse(localStorage.getItem('prayer_record_v5')||'{}')}catch(e){r={}}Object.keys(r).sort().reverse().forEach(function(k){var rec=r[k]||{},n=PRN.filter(function(p){return rec[p]}).length;if(!n&&!$('plgAll').checked)return;var m=k.slice(0,7);(months[m]=months[m]||{key:m,days:[]}).days.push({date:k,rec:rec,n:n})})}
+  return Object.keys(months).sort().reverse().map(function(m){return months[m]})}
+function renderP(){var all=pData(),tot=0,h='';
+  $('plgMonths').innerHTML='<button type="button" data-m="all" class="'+(pMonth==='all'?'on':'')+'">الكل</button>'+all.map(function(m){return '<button type="button" data-m="'+m.key+'" class="'+(pMonth===m.key?'on':'')+'">'+mname(m.key)+'</button>'}).join('');
+  all.forEach(function(m,mi){if(pMonth!=='all'&&pMonth!==m.key)return;var body='',mt='';
+    if(pKind==='goals'){var gs=m.goals.filter(function(x){return $('plgAll').checked||x.done});if(!gs.length)return;var dn=m.goals.filter(function(x){return x.done}).length;tot+=gs.length;mt=nz(dn)+' من '+nz(m.goals.length);
+      body=gs.map(function(x){return '<div class="lg-it'+(x.done?'':' no')+'"><span class="lg-ck">'+(x.done?'✓':'○')+'</span><span class="lg-tx"><i>'+esc(x.icon||'🎯')+'</i> '+esc(x.title)+(x.note?'<span class="lg-nt">— '+esc(x.note)+'</span>':'')+'</span></div>'}).join('')}
+    else{var ds=m.days.filter(function(d){return !$('plgAll').checked||d.n<5});if(!ds.length)return;tot+=ds.length;var full=m.days.filter(function(d){return d.n===5}).length;mt=nz(full)+' يوم كامل';
+      body=ds.map(function(d){var dt=pd(d.date);return '<div class="lg-day"><div class="lg-dh"><b>'+WDL[dt.getDay()]+' '+nz(dt.getDate())+'</b><small>'+hText(dt)+' · '+nz(d.n)+'/٥</small></div><div class="lg-pr">'+PRN.map(function(p){return '<span class="lg-pc'+(d.rec[p]?' y':'')+'">'+(d.rec[p]?'✓':'○')+' '+p+'</span>'}).join('')+'</div></div>'}).join('')}
+    var open=pMonth!=='all'||(pOpen[m.key]!==undefined?pOpen[m.key]:mi===0);
+    h+='<section class="lg-m'+(open?' open':'')+'"><button type="button" class="lg-mh" data-t="'+m.key+'"><span class="lg-mn">'+mname(m.key)+'</span><span class="lg-mst">'+mt+'</span></button><div class="lg-md">'+body+'</div></section>'});
+  $('plgList').innerHTML=h||'<div class="lg-empty">'+(pKind==='goals'?'لسه مفيش أهداف شهرية مكتملة.':'لسه مفيش صلوات مسجّلة.')+'</div>';$('plgSum').textContent=tot?'— '+nz(tot)+(pKind==='goals'?' هدف':' يوم')+' —':''}
+function openP(kind){pKind=kind;pMonth='all';pOpen={};$('plgAll').checked=false;$('plgTitle').textContent=kind==='goals'?'سجل الأهداف الشهرية':'سجل الصلوات';$('plgAllT').textContent=kind==='goals'?'وغير المكتملة كمان':'الأيام الناقصة بس';renderP();pEl.hidden=false;var s=pEl.querySelector('.lg-sheet');if(s)s.scrollTop=0}
+$('plgClose').onclick=function(){pEl.hidden=true};pEl.addEventListener('click',function(e){if(e.target===pEl){pEl.hidden=true;return}var m=e.target.closest('#plgMonths button');if(m){pMonth=m.dataset.m;renderP();return}var t=e.target.closest('.lg-mh');if(t){var k=t.dataset.t;pOpen[k]=!t.parentNode.classList.contains('open');renderP()}});
+$('plgAll').addEventListener('change',renderP);
+function addLogBtn(sel,kind,label){var host=document.querySelector(sel);if(!host||host.querySelector('.lg-open-btn'))return;var b=document.createElement('button');b.type='button';b.className='lg-open-btn';b.textContent='🗂️ '+label;b.onclick=function(){openP(kind)};host.appendChild(b)}
+addLogBtn('#monthlyPanel .panel-head','goals','سجل');(function(){var l=$('prayersList');if(l&&!document.getElementById('plBtn')){var b=document.createElement('button');b.type='button';b.id='plBtn';b.className='lg-open-btn pr';b.textContent='🗂️ سجل الصلوات';b.onclick=function(){openP('prayers')};var ph=$('prayerHome');(ph||l.parentNode).appendChild(b)}})();
+setTimeout(function(){renderWird();notifyWird()},600);
+
+function refresh(){try{renderWird()}catch(e){}try{renderWeek();renderList()}catch(e){window.__jsErr&&window.__jsErr('tl',e)}try{if(cal.classList.contains('active'))renderCal()}catch(e){window.__jsErr&&window.__jsErr('cal',e)}}
 document.querySelectorAll('.nav button[data-page="calendar"]').forEach(function(b){b.addEventListener('click',function(){setTimeout(function(){cSel=dk(today());cm=new Date(today().getFullYear(),today().getMonth(),1,12);cYear=today().getFullYear();renderCal()},30)})});
 (function(){var w=$('welcomeDate');if(!w)return;var busy=false;function paint(){var d=new Date(),t=WDL[d.getDay()]+'، '+nz(d.getDate())+' '+MON[d.getMonth()]+' '+nz(d.getFullYear())+' · '+hText(d);if(w.textContent!==t){busy=true;w.textContent=t;busy=false}}
   paint();new MutationObserver(function(){if(!busy)paint()}).observe(w,{childList:true,characterData:true,subtree:true});setInterval(paint,60000)})();
