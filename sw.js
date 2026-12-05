@@ -1,6 +1,6 @@
 /* Service Worker - عاداتي اليومية
    غيّر رقم VERSION كل ما تعدّل في الملفات عشان المستخدمين ياخدوا النسخة الجديدة */
-const VERSION = 'v21';
+const VERSION = 'v22';
 const SHELL_CACHE = 'habits-shell-' + VERSION;
 const RUNTIME_CACHE = 'habits-runtime-' + VERSION;
 
@@ -19,6 +19,8 @@ const SHELL_FILES = [
   './content-data.js',
   './manifest.json',
   './cloud-sync.js',
+  './shifts.html',
+  './shifts-link.js',
   './firebase-config.js',
   './icons/icon-192.png',
   './icons/icon-512.png'
