@@ -20,7 +20,6 @@ const SHELL_FILES = [
   './manifest.json',
   './cloud-sync.js',
   './shifts.html',
-  './shifts-link.js',
   './firebase-config.js',
   './icons/icon-192.png',
   './icons/icon-512.png'

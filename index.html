@@ -695,6 +695,7 @@
 </main><nav class="nav main-bottom-nav" aria-label="التنقل الرئيسي">
 <button class="active" data-page="home"><span>⌂</span><span>الرئيسية</span></button>
 <button data-page="prayer"><span>🕌</span><span>الصلوات</span></button>
+<button id="shiftsNavBtn" type="button" onclick="location.href='shifts.html'"><span>🥼</span><span>Sheefts</span></button>
 <button id="goalsNavBtn"><span>🎯</span><span>الأهداف</span></button>
 <button data-page="protect"><span>🛡️</span><span>Protect</span></button>
 <button data-page="calendar"><span>📅</span><span>التقويم</span></button>
@@ -762,7 +763,6 @@ window.addEventListener('unhandledrejection',function(ev){window.__jsErr('promis
 <script src="ideas.js"></script>
 <script src="timeline.js"></script>
 <script type="module" src="cloud-sync.js"></script>
-<script src="shifts-link.js"></script>
 <script>
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', function () {
